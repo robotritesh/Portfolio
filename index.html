@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Ritesh Dhote — Full-Stack Web Developer</title>
+    <meta
+      name="title"
+      content="Ritesh Dhote — Full-Stack Web Developer"
+    />
+    <meta
+      name="description"
+      content="Personal portfolio of Ritesh Dhote, a Full-Stack Web Developer based in Indore, India. Building clean, scalable web applications that solve real-world problems."
+    />
+    <meta
+      name="keywords"
+      content="Ritesh Dhote, Full-Stack Web Developer, React, TypeScript, Node.js, Portfolio, Indore, Web Development"
+    />
+    <meta name="author" content="Ritesh Dhote" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ritesh Dhote — Full-Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Building clean, scalable web applications that solve real-world problems. Explore projects, skills, and experience."
+    />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Ritesh Dhote — Full-Stack Web Developer" />
+    <meta
+      property="twitter:description"
+      content="Building clean, scalable web applications that solve real-world problems. Explore projects, skills, and experience."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash: default to dark mode unless user explicitly chose light -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 antialiased selection:bg-sky-400/30 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
