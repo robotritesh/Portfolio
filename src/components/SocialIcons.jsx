@@ -1,6 +1,4 @@
-import type { SVGProps } from 'react';
-
-export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
+export function GitHubIcon(props) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -18,7 +16,7 @@ export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
+export function LinkedInIcon(props) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -37,7 +35,7 @@ export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function TwitterIcon(props: SVGProps<SVGSVGElement>) {
+export function TwitterIcon(props) {
   return (
     <svg
       viewBox="0 0 24 24"

@@ -2,12 +2,7 @@ import { useState, useEffect } from 'react';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolio';
 
-interface NavbarProps {
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
-}
-
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 

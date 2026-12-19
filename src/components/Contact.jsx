@@ -1,20 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Check,
-  Copy,
-  Mail,
-  Send,
-} from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
+import { Check, Copy, Mail, Send } from 'lucide-react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
+import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
 
 export function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -28,9 +24,10 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
+    setSubmitted(false);
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please fill in your name, email address, and message.');
@@ -43,13 +40,44 @@ export function Contact() {
       return;
     }
 
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setSending(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            _subject: `Portfolio Message from ${name.trim()}`,
+            _replyto: email.trim(),
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setError(
+        `Could not send right now. Please email me directly at ${PERSONAL_INFO.email}.`
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
-  const getSocialIcon = (socialName: string) => {
+  const getSocialIcon = (socialName) => {
     switch (socialName) {
       case 'GitHub':
         return <GitHubIcon className="h-4 w-4" />;
@@ -176,15 +204,9 @@ export function Contact() {
                   role="status"
                   className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
                 >
-                  Thanks for reaching out! Your message has been validated. For
-                  immediate delivery, you can also email{' '}
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    className="underline font-semibold"
-                  >
-                    {PERSONAL_INFO.email}
-                  </a>
-                  .
+                  Message sent! Thank you for reaching out — it has been
+                  delivered to {PERSONAL_INFO.email} and I&apos;ll get back to
+                  you soon.
                 </div>
               )}
 
@@ -246,10 +268,11 @@ export function Contact() {
 
               <button
                 type="submit"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-400 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                disabled={sending}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-400 disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                Send Message
+                {sending ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </motion.div>

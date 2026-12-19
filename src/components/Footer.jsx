@@ -12,12 +12,11 @@ export function Footer() {
     <footer className="border-t border-slate-200/80 dark:border-slate-800/80 py-8">
       <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 text-sm text-slate-600 dark:text-slate-400">
         <p>
-          © {CURRENT_YEAR} {PERSONAL_INFO.fullName}. All rights
-          reserved.
+          © {CURRENT_YEAR} {PERSONAL_INFO.fullName}. All rights reserved.
         </p>
 
         <p className="font-mono text-xs">
-          Built with React, TypeScript &amp; Tailwind CSS
+          Created by {PERSONAL_INFO.fullName}
         </p>
 
         <button

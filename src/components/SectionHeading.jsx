@@ -1,16 +1,6 @@
 import { motion } from 'framer-motion';
 
-interface SectionHeadingProps {
-  eyebrow: string;
-  title: string;
-  description?: string;
-}
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-}: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}

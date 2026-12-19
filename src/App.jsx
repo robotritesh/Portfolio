@@ -8,10 +8,8 @@ import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
-type Theme = 'dark' | 'light';
-
 export function App() {
-  const [theme, setTheme] = useState<Theme>(() => {
+  const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme');
       return saved === 'light' ? 'light' : 'dark';

@@ -1,13 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowRight,
-  Download,
-  MapPin,
-  Terminal,
-} from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
+import { ArrowRight, Download, MapPin, Terminal } from 'lucide-react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolio';
+import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -80,7 +75,7 @@ export function Hero() {
             </div>
 
             <p className="mt-5 max-w-xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              {PERSONAL_INFO.tagline} I specialize in modern React, TypeScript,
+              {PERSONAL_INFO.tagline} I specialize in modern React, JavaScript,
               and Node.js architectures with a strong focus on performance and
               user experience.
             </p>
@@ -171,7 +166,7 @@ export function Hero() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
                   <Terminal className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
-                  developer.config.ts
+                  developer.config.js
                 </span>
               </div>
 
@@ -201,7 +196,7 @@ export function Hero() {
                   </span>
                   ,{' '}
                   <span className="text-amber-600 dark:text-amber-300">
-                    &apos;TypeScript&apos;
+                    &apos;JavaScript&apos;
                   </span>
                   ,{' '}
                   <span className="text-amber-600 dark:text-amber-300">
@@ -210,7 +205,7 @@ export function Hero() {
                   ]{',\n'}
                   {'  '}focus:{' '}
                   <span className="text-emerald-600 dark:text-emerald-400">
-                    &apos;Clean &amp; Scalable Apps&apos;
+                    &apos;Clean &amp; Scalable Web Application&apos;
                   </span>
                   {',\n'}
                   {'  '}openToWork:{' '}

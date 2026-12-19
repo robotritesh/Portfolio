@@ -1,16 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, FolderGit2, Sparkles } from 'lucide-react';
-import { GitHubIcon } from './SocialIcons';
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS,
-  type Project,
-  type ProjectCategory,
-} from '../data/portfolio';
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
+import { GitHubIcon } from './SocialIcons';
 
-const ACCENT_CLASSES: Record<Project['accent'], string> = {
+const ACCENT_CLASSES = {
   sky: 'from-sky-500/20 via-cyan-500/10 to-slate-900/5 border-sky-500/20',
   indigo:
     'from-indigo-500/20 via-violet-500/10 to-slate-900/5 border-indigo-500/20',
@@ -21,7 +16,7 @@ const ACCENT_CLASSES: Record<Project['accent'], string> = {
 };
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+  const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredProjects =
     activeCategory === 'All'
@@ -38,7 +33,7 @@ export function Projects() {
           <SectionHeading
             eyebrow="03 / Featured Projects"
             title="Selected work & builds"
-            description="Practical applications engineered for speed, clarity, and maintainability. Swap in your own links and screenshots anytime in src/data/portfolio.ts."
+            description="Practical applications engineered for speed, clarity, and maintainability. Swap in your own links and screenshots anytime in src/data/portfolio.js."
           />
 
           {/* Filter Tabs */}
