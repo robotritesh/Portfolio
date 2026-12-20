@@ -97,7 +97,7 @@ export function Contact() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="05 / Get In Touch"
+          eyebrow="06 / Get In Touch"
           title="Let's build something together"
           description="Whether you have a project idea, an internship or full-time opportunity, or just want to connect — my inbox is always open."
         />
