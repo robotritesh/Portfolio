@@ -6,6 +6,7 @@ import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [codeTab, setCodeTab] = useState('config');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -23,10 +24,14 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
     >
-      {/* Subtle background ambient glow */}
+      {/* Subtle architectural grid & ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-500/15 via-indigo-500/10 to-transparent blur-3xl dark:from-sky-400/15 dark:via-indigo-500/15"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.08)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(148,163,184,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.05)_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_65%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-500/20 via-indigo-500/15 to-transparent blur-3xl dark:from-sky-400/15 dark:via-indigo-500/15"
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -55,7 +60,9 @@ export function Hero() {
               Hi, I&apos;m
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              {PERSONAL_INFO.fullName}
+              <span className="bg-gradient-to-r from-slate-900 via-sky-700 to-indigo-700 dark:from-white dark:via-sky-200 dark:to-indigo-200 bg-clip-text text-transparent">
+                {PERSONAL_INFO.fullName}
+              </span>
             </h1>
 
             {/* Dynamic Role Title */}
@@ -154,65 +161,121 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 relative"
           >
-            <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-5 sm:p-6 shadow-xl shadow-slate-900/5 dark:shadow-black/30 backdrop-blur">
-              {/* Decorative window bar */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-sky-500/25 via-indigo-500/25 to-cyan-500/25 blur-xl opacity-60 dark:opacity-50"
+            />
+            <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-5 sm:p-6 shadow-xl shadow-slate-900/5 dark:shadow-black/40 backdrop-blur">
+              {/* Decorative window bar with interactive file tabs */}
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5 mb-4">
                 <div className="flex items-center gap-1.5">
                   <span className="h-3 w-3 rounded-full bg-rose-400/90" />
                   <span className="h-3 w-3 rounded-full bg-amber-400/90" />
                   <span className="h-3 w-3 rounded-full bg-emerald-400/90" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  <Terminal className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
-                  developer.config.js
-                </span>
+                <div className="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 p-0.5 font-mono text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setCodeTab('config')}
+                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors cursor-pointer ${
+                      codeTab === 'config'
+                        ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <Terminal className="h-3 w-3" aria-hidden="true" />
+                    developer.config.js
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCodeTab('stack')}
+                    className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
+                      codeTab === 'stack'
+                        ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    stack.json
+                  </button>
+                </div>
               </div>
 
-              <pre className="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-700 dark:text-slate-300">
-                <code>
-                  <span className="text-indigo-500 dark:text-indigo-400">const</span>{' '}
-                  <span className="text-sky-600 dark:text-sky-300">developer</span>{' '}
-                  = {'{\n'}
-                  {'  '}name:{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    &apos;Ritesh Dhote&apos;
-                  </span>
-                  {',\n'}
-                  {'  '}role:{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    &apos;Full-Stack Developer&apos;
-                  </span>
-                  {',\n'}
-                  {'  '}location:{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    &apos;Indore, India&apos;
-                  </span>
-                  {',\n'}
-                  {'  '}stack: [
-                  <span className="text-amber-600 dark:text-amber-300">
-                    &apos;React&apos;
-                  </span>
-                  ,{' '}
-                  <span className="text-amber-600 dark:text-amber-300">
-                    &apos;JavaScript&apos;
-                  </span>
-                  ,{' '}
-                  <span className="text-amber-600 dark:text-amber-300">
-                    &apos;Node.js&apos;
-                  </span>
-                  ]{',\n'}
-                  {'  '}focus:{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    &apos;Clean &amp; Scalable Web Application&apos;
-                  </span>
-                  {',\n'}
-                  {'  '}openToWork:{' '}
-                  <span className="text-sky-500 dark:text-sky-400">true</span>
-                  {'\n};'}
-                </code>
-              </pre>
+              {codeTab === 'config' ? (
+                <pre className="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-700 dark:text-slate-300">
+                  <code>
+                    <span className="text-indigo-500 dark:text-indigo-400">const</span>{' '}
+                    <span className="text-sky-600 dark:text-sky-300">developer</span>{' '}
+                    = {'{\n'}
+                    {'  '}name:{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      &apos;Ritesh Dhote&apos;
+                    </span>
+                    {',\n'}
+                    {'  '}role:{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      &apos;Full-Stack Developer&apos;
+                    </span>
+                    {',\n'}
+                    {'  '}location:{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      &apos;Indore, India&apos;
+                    </span>
+                    {',\n'}
+                    {'  '}stack: [
+                    <span className="text-amber-600 dark:text-amber-300">
+                      &apos;React&apos;
+                    </span>
+                    ,{' '}
+                    <span className="text-amber-600 dark:text-amber-300">
+                      &apos;JavaScript&apos;
+                    </span>
+                    ,{' '}
+                    <span className="text-amber-600 dark:text-amber-300">
+                      &apos;Node.js&apos;
+                    </span>
+                    ]{',\n'}
+                    {'  '}focus:{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      &apos;Clean &amp; Scalable Web Application&apos;
+                    </span>
+                    {',\n'}
+                    {'  '}openToWork:{' '}
+                    <span className="text-sky-500 dark:text-sky-400">true</span>
+                    {'\n};'}
+                  </code>
+                </pre>
+              ) : (
+                <pre className="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-700 dark:text-slate-300">
+                  <code>
+                    {'{\n'}
+                    {'  '}<span className="text-sky-600 dark:text-sky-300">&quot;frontend&quot;</span>: [
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;React&quot;</span>,{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;Next.js&quot;</span>,{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;Tailwind&quot;</span>],{'\n'}
+                    {'  '}<span className="text-sky-600 dark:text-sky-300">&quot;backend&quot;</span>: [
+                    <span className="text-amber-600 dark:text-amber-300">&quot;Node.js&quot;</span>,{' '}
+                    <span className="text-amber-600 dark:text-amber-300">&quot;Express&quot;</span>,{' '}
+                    <span className="text-amber-600 dark:text-amber-300">&quot;REST APIs&quot;</span>],{'\n'}
+                    {'  '}<span className="text-sky-600 dark:text-sky-300">&quot;database&quot;</span>: [
+                    <span className="text-indigo-500 dark:text-indigo-400">&quot;MongoDB&quot;</span>,{' '}
+                    <span className="text-indigo-500 dark:text-indigo-400">&quot;SQL&quot;</span>],{'\n'}
+                    {'  '}<span className="text-sky-600 dark:text-sky-300">&quot;realtime&quot;</span>:{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;CRM Calls &amp; Live Sync&quot;</span>
+                    {'\n}'}
+                  </code>
+                </pre>
+              )}
+
+              {/* Editor Status Bar */}
+              <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Ready to collaborate
+                </span>
+                <span>MERN • JavaScript • UTF-8</span>
+              </div>
             </div>
           </motion.div>
         </div>

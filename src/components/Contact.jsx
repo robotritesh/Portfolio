@@ -99,7 +99,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="05 / Get In Touch"
           title="Let's build something together"
-          description="Whether you have a project idea, an internship or full-time opportunity, or just want to connect — my inbox is always open."
+          description="Whether you have a project idea, a freelance or full-time opportunity, or just want to connect — my inbox is always open."
         />
 
         <div className="grid gap-10 lg:grid-cols-12">

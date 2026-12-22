@@ -1,19 +1,155 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, FolderGit2, Sparkles } from 'lucide-react';
+import {
+  ExternalLink,
+  FolderGit2,
+  MessageSquare,
+  PhoneCall,
+  Sparkles,
+  TrendingUp,
+} from 'lucide-react';
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
 import { GitHubIcon } from './SocialIcons';
 
 const ACCENT_CLASSES = {
-  sky: 'from-sky-500/20 via-cyan-500/10 to-slate-900/5 border-sky-500/20',
+  sky: 'from-sky-500/25 via-cyan-500/10 to-slate-900/10 border-sky-500/25',
   indigo:
-    'from-indigo-500/20 via-violet-500/10 to-slate-900/5 border-indigo-500/20',
+    'from-indigo-500/25 via-violet-500/10 to-slate-900/10 border-indigo-500/25',
   emerald:
-    'from-emerald-500/20 via-teal-500/10 to-slate-900/5 border-emerald-500/20',
+    'from-emerald-500/25 via-teal-500/10 to-slate-900/10 border-emerald-500/25',
   amber:
-    'from-amber-500/20 via-orange-500/10 to-slate-900/5 border-amber-500/20',
+    'from-amber-500/25 via-orange-500/10 to-slate-900/10 border-amber-500/25',
 };
+
+function ProjectPreviewContent({ id }) {
+  switch (id) {
+    case 'crm-realtime':
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between rounded-md bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+              <PhoneCall className="h-3 w-3 animate-pulse" />
+              Live Call • 02:14
+            </span>
+            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] text-emerald-700 dark:text-emerald-300">
+              CRM Synced
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div className="rounded bg-slate-100 dark:bg-slate-800/90 p-1.5">
+              <div className="h-1.5 w-8 rounded bg-sky-400/60 mb-1" />
+              <div className="h-2 w-10 rounded bg-slate-300 dark:bg-slate-700" />
+            </div>
+            <div className="rounded bg-slate-100 dark:bg-slate-800/90 p-1.5">
+              <div className="h-1.5 w-8 rounded bg-indigo-400/60 mb-1" />
+              <div className="h-2 w-10 rounded bg-slate-300 dark:bg-slate-700" />
+            </div>
+            <div className="rounded bg-slate-100 dark:bg-slate-800/90 p-1.5">
+              <div className="h-1.5 w-8 rounded bg-emerald-400/60 mb-1" />
+              <div className="h-2 w-10 rounded bg-slate-300 dark:bg-slate-700" />
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'amigo-associates':
+      return (
+        <div className="space-y-2">
+          <div className="rounded-md bg-gradient-to-r from-indigo-500/20 to-sky-500/20 border border-indigo-400/20 p-2 flex items-center justify-between">
+            <div className="space-y-1">
+              <div className="h-2 w-20 rounded bg-slate-700 dark:bg-slate-200/80" />
+              <div className="h-1.5 w-28 rounded bg-slate-400/60" />
+            </div>
+            <div className="h-4 w-12 rounded bg-indigo-500/70" />
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80 border border-slate-200/50 dark:border-slate-700/50" />
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80 border border-slate-200/50 dark:border-slate-700/50" />
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80 border border-slate-200/50 dark:border-slate-700/50" />
+          </div>
+        </div>
+      );
+
+    case 'vaidure-hospitality':
+      return (
+        <div className="space-y-2">
+          <div className="rounded-md bg-gradient-to-r from-emerald-500/20 to-teal-500/15 border border-emerald-500/20 p-2 flex items-center justify-between">
+            <div className="space-y-1">
+              <div className="font-mono text-[9px] font-semibold text-emerald-600 dark:text-emerald-300">
+                HOTEL &amp; HOSPITALITY
+              </div>
+              <div className="h-1.5 w-24 rounded bg-slate-400/60" />
+            </div>
+            <div className="h-4 w-14 rounded bg-emerald-500/60" />
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80" />
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80" />
+          </div>
+        </div>
+      );
+
+    case 'makemyaim-vc':
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between rounded-md bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5">
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-amber-600 dark:text-amber-300">
+              <TrendingUp className="h-3 w-3" />
+              Venture Capital
+            </span>
+            <span className="font-mono text-[9px] text-slate-500 dark:text-slate-400">
+              Portfolio
+            </span>
+          </div>
+          <div className="flex items-end gap-1.5 h-8 px-1">
+            <div className="w-1/5 h-3 rounded-t bg-amber-400/40" />
+            <div className="w-1/5 h-5 rounded-t bg-amber-400/55" />
+            <div className="w-1/5 h-4 rounded-t bg-amber-400/45" />
+            <div className="w-1/5 h-7 rounded-t bg-amber-400/75" />
+            <div className="w-1/5 h-8 rounded-t bg-amber-500/90" />
+          </div>
+        </div>
+      );
+
+    case 'gfs-news':
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between rounded-md bg-sky-500/10 border border-sky-500/25 px-2.5 py-1">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-sky-600 dark:text-sky-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
+              LIVE • 30s Sync
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-[9px] text-indigo-500 dark:text-indigo-300">
+              <MessageSquare className="h-2.5 w-2.5" />
+              AI Bot
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div className="col-span-2 space-y-1.5">
+              <div className="h-2.5 w-full rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-2 w-4/5 rounded bg-sky-400/35" />
+            </div>
+            <div className="h-8 rounded bg-indigo-500/20 border border-indigo-400/25" />
+          </div>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 rounded-md bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1.5">
+            <div className="h-2 w-24 rounded bg-slate-300 dark:bg-slate-600" />
+            <div className="ml-auto h-3 w-10 rounded bg-indigo-500/60" />
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60" />
+            <div className="h-7 rounded bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60" />
+          </div>
+        </div>
+      );
+  }
+}
 
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -33,7 +169,7 @@ export function Projects() {
           <SectionHeading
             eyebrow="03 / Featured Projects"
             title="Selected work & builds"
-            description="Practical applications engineered for speed, clarity, and maintainability. Swap in your own links and screenshots anytime in src/data/portfolio.js."
+            description="Production websites, real-time business tools, and full-stack applications engineered for speed and clarity."
           />
 
           {/* Filter Tabs */}
@@ -74,10 +210,10 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden shadow-sm hover:border-sky-400/70 dark:hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition-all"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden shadow-sm hover:border-sky-400/70 dark:hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-300"
             >
               <div>
-                {/* Visual Preview Thumbnail Placeholder */}
+                {/* Visual Preview Thumbnail */}
                 <div
                   className={`relative h-48 w-full bg-gradient-to-br ${ACCENT_CLASSES[project.accent]} border-b border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between overflow-hidden`}
                 >
@@ -94,24 +230,22 @@ export function Projects() {
                     )}
                   </div>
 
-                  {/* Minimalist UI Mockup Wireframe */}
+                  {/* Custom App Preview Mockup */}
                   <div
                     aria-hidden="true"
-                    className="mt-4 rounded-t-xl border border-b-0 border-slate-300/60 dark:border-slate-700/60 bg-white/80 dark:bg-slate-950/70 p-3 shadow-sm translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                    className="mt-3 rounded-t-xl border border-b-0 border-slate-300/60 dark:border-slate-700/60 bg-white/90 dark:bg-slate-950/85 p-3 shadow-sm translate-y-1.5 group-hover:translate-y-0 transition-transform duration-300"
                   >
                     <div className="flex items-center gap-1.5 mb-2.5">
-                      <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      <span className="ml-2 h-2 w-24 rounded-full bg-slate-200 dark:bg-slate-800" />
+                      <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                      <span className="ml-2 truncate rounded bg-slate-100 dark:bg-slate-800/90 px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        {(project.liveUrl || project.githubUrl || project.id)
+                          .replace(/^https?:\/\/(www\.)?/, '')
+                          .replace(/\/$/, '')}
+                      </span>
                     </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="h-12 rounded-md bg-slate-200/80 dark:bg-slate-800/80" />
-                      <div className="col-span-2 space-y-2">
-                        <div className="h-3 w-3/4 rounded bg-slate-200/80 dark:bg-slate-800/80" />
-                        <div className="h-3 w-1/2 rounded bg-sky-400/30" />
-                      </div>
-                    </div>
+                    <ProjectPreviewContent id={project.id} />
                   </div>
                 </div>
 
@@ -153,24 +287,28 @@ export function Projects() {
 
               {/* Card Footer Links */}
               <div className="flex items-center gap-3 px-6 pb-6 pt-2">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Live Demo
-                </a>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  GitHub Repo
-                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    Live Demo
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    GitHub Repo
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}

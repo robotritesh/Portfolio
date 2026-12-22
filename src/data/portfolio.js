@@ -25,8 +25,8 @@ export const PERSONAL_INFO = {
     'Currently, I focus on crafting responsive user interfaces, designing maintainable backend APIs, and optimizing application performance. I am actively open to full-time software engineering roles, impactful internships, and select freelance collaborations where I can contribute and grow with a strong engineering team.',
   ],
   stats: [
-    { label: 'Projects Built', value: '12+' },
-    { label: 'Technologies', value: '15+' },
+    { label: 'Projects Built', value: '5+' },
+    { label: 'Technologies', value: '7+' },
     { label: 'Status', value: 'Open to Work' },
   ],
 };
@@ -103,62 +103,82 @@ export const SKILL_CATEGORIES = [
   },
 ];
 
-export const PROJECT_CATEGORIES = ['All', 'Web Dev', 'AI/ML', 'Design'];
+export const PROJECT_CATEGORIES = ['All', 'Web Dev', 'AI/ML'];
 
 export const PROJECTS = [
   {
-    id: 'devflow-tracker',
-    title: 'DevFlow — Issue & Sprint Workspace',
+    id: 'crm-realtime',
+    title: 'CRM Software — Real-Time Call & Lead Manager',
     category: 'Web Dev',
     summary:
-      'A full-stack project management workspace with real-time Kanban boards, sprint analytics, and role-based access.',
+      'A full-stack CRM platform featuring real-time telephone call integration, lead tracking, and client workflow management.',
     highlight:
-      'Solved fragmented team tracking by unifying task workflows with optimistic UI updates and PostgreSQL-backed REST APIs.',
-    techStack: ['React', 'JavaScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    liveUrl: 'https://github.com/robotritesh',
-    githubUrl: 'https://github.com/robotritesh',
+      'Streamlined customer communication and sales tracking by connecting live telephone call logs directly with client records.',
+    techStack: ['React', 'JavaScript', 'Node.js', 'Express.js', 'SQL', 'Tailwind CSS'],
     accent: 'sky',
     featured: true,
   },
   {
-    id: 'codebrief-ai',
-    title: 'CodeBrief — AI PR & Doc Summarizer',
-    category: 'AI/ML',
+    id: 'amigo-associates',
+    title: 'Amigo Associates — Company Website',
+    category: 'Web Dev',
     summary:
-      'An intelligent developer assistant that summarizes pull requests, generates changelogs, and explains complex diffs.',
+      'A responsive, multi-page company website built for Amigo Associates with a clean, modern, and user-friendly UI.',
     highlight:
-      'Cut manual PR review prep time by automatically structuring diff context into actionable summaries and risk checks.',
-    techStack: ['Next.js', 'JavaScript', 'Python', 'FastAPI', 'Tailwind CSS'],
-    liveUrl: 'https://github.com/robotritesh',
-    githubUrl: 'https://github.com/robotritesh',
+      'Delivered a fast, multi-page web presence showcasing company services with intuitive navigation and mobile-first responsiveness.',
+    techStack: ['React', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS'],
+    liveUrl: 'https://www.amigoassociate.com/',
     accent: 'indigo',
     featured: true,
   },
   {
-    id: 'commerce-pulse',
-    title: 'PulseCart — Modern Storefront & Admin',
+    id: 'vaidure-hospitality',
+    title: 'Vaidure — Hotel & Hospitality Platform',
     category: 'Web Dev',
     summary:
-      'A high-performance e-commerce storefront featuring instant search, cart persistence, and an inventory dashboard.',
+      'A multi-page website built for Vaidure, a hotel and hospitality provider, showcasing services, amenities, and client offerings.',
     highlight:
-      'Engineered fast client-side filtering, server-validated checkout flows, and responsive product galleries.',
-    techStack: ['React', 'Express.js', 'MongoDB', 'Redux Toolkit', 'Stripe'],
-    liveUrl: 'https://github.com/robotritesh',
-    githubUrl: 'https://github.com/robotritesh',
+      'Crafted a clean, responsive UI tailored for hospitality clients with intuitive navigation across service pages.',
+    techStack: ['React', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS'],
+    liveUrl: 'https://www.vaidure.com/',
     accent: 'emerald',
   },
   {
-    id: 'prism-ui-kit',
-    title: 'Prism UI — Accessible Design System',
-    category: 'Design',
+    id: 'makemyaim-vc',
+    title: 'MakeMyAim — Venture Capital Website',
+    category: 'Web Dev',
     summary:
-      'A lightweight, WCAG-compliant component library and token system built for dark-first developer tools.',
+      'A modern corporate website for MakeMyAim, a venture capital firm, built for clarity, trust, and fast performance.',
     highlight:
-      'Standardized keyboard navigation, focus management, and semantic color tokens across 20+ reusable primitives.',
-    techStack: ['JavaScript', 'React', 'Tailwind CSS', 'Figma', 'Storybook'],
-    liveUrl: 'https://github.com/robotritesh',
-    githubUrl: 'https://github.com/robotritesh',
+      'Designed an executive-ready, mobile-responsive interface highlighting investment focus areas and company vision.',
+    techStack: ['React', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS'],
+    liveUrl: 'https://www.makemyaim.com/',
     accent: 'amber',
+  },
+  {
+    id: 'gfs-news',
+    title: 'GFS News — Real-Time Global & Business News',
+    category: 'AI/ML',
+    summary:
+      'A real-time global news platform built for company employees covering business, geopolitics, and market impact with an integrated chatbot.',
+    highlight:
+      'Implemented automatic 30-second live news synchronization and an interactive chatbot for quick news insights and queries.',
+    techStack: ['React', 'JavaScript', 'Node.js', 'REST APIs', 'Chatbot', 'Tailwind CSS'],
+    liveUrl: 'https://news-ten-topaz.vercel.app/',
+    accent: 'sky',
+    featured: true,
+  },
+  {
+    id: 'job-portal',
+    title: 'Job Portal — Final Year Group Project',
+    category: 'Web Dev',
+    summary:
+      'A collaborative job portal built in a 4-member college team, where I served as the Frontend Developer crafting the interface.',
+    highlight:
+      'Built responsive job listings, search and filter views, and clean application flows for candidates and recruiters.',
+    techStack: ['React', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'HTML5', 'CSS', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/robotritesh/JP',
+    accent: 'indigo',
   },
 ];
 

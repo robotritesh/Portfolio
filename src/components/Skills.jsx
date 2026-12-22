@@ -30,13 +30,18 @@ export function Skills() {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 shadow-sm hover:border-sky-400/60 dark:hover:border-sky-500/40 transition-colors"
               >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      {category.title}
+                    </h3>
+                  </div>
+                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {category.skills.length}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                    {category.title}
-                  </h3>
                 </div>
 
                 <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">
